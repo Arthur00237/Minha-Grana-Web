@@ -1,0 +1,5 @@
+# Copie este arquivo para "banco.properties" (na pasta de execução) e ajuste.
+# O arquivo banco.properties NÃO vai para o Git (está no .gitignore).
+url=jdbc:mysql://localhost:3306/minhagrana
+usuario=root
+senha=sua_senha_aqui
