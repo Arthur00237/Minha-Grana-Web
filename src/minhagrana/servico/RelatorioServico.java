@@ -3,7 +3,11 @@ package minhagrana.servico;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import minhagrana.modelo.Despesa;
 import minhagrana.modelo.Lancamento;
 import minhagrana.repositorio.DespesaRepositorio;
 import minhagrana.repositorio.ReceitaRepositorio;
@@ -41,13 +45,40 @@ public class RelatorioServico {
 
     public ResumoFinanceiro resumo() {
         return new ResumoFinanceiro(
-                somar(receitas.listarTodas()),
-                somar(despesas.listarTodas()));
+                somarValores(receitas.listarTodas()),
+                somarValores(despesas.listarTodas()));
     }
 
-    private BigDecimal somar(List<? extends Lancamento> lancamentos) {
+    /** Total gasto em cada categoria, da maior para a menor (relatório). */
+    public Map<String, BigDecimal> totalDespesasPorCategoria() {
+        return agruparPorCategoria(despesas.listarTodas());
+    }
+
+    /**
+     * Soma os valores (sempre positivos) dos lançamentos. Método puro, sem
+     * acesso a banco, para poder ser testado isoladamente.
+     */
+    public static BigDecimal somarValores(List<? extends Lancamento> lancamentos) {
         return lancamentos.stream()
                 .map(Lancamento::getValor)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    /**
+     * Agrupa despesas pelo nome da categoria e soma os valores. O resultado
+     * vem ordenado do maior total para o menor (empates em ordem alfabética).
+     * Método puro, sem acesso a banco.
+     */
+    public static Map<String, BigDecimal> agruparPorCategoria(List<Despesa> lista) {
+        Map<String, BigDecimal> totais = new TreeMap<>();
+        for (Despesa d : lista) {
+            totais.merge(d.getCategoria().getNome(), d.getValor(), BigDecimal::add);
+        }
+        Map<String, BigDecimal> ordenado = new LinkedHashMap<>();
+        totais.entrySet().stream()
+                .sorted(Map.Entry.<String, BigDecimal>comparingByValue().reversed()
+                        .thenComparing(Map.Entry.comparingByKey()))
+                .forEach(e -> ordenado.put(e.getKey(), e.getValue()));
+        return ordenado;
     }
 }
