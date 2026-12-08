@@ -18,6 +18,8 @@ src/minhagrana/
 ├── app/           Aplicacao (composição/injeção) e Main (executa os testes)
 └── teste/         Verificador e SuiteDeTestes (chamados pelo main)
 banco/schema.sql   Script do banco (tabelas categorias, receitas, despesas)
+MinhaGranaTestes/  Projeto NetBeans de testes JUnit (71 testes, sem banco)
+docs/              Plano de testes (etapa 7)
 ```
 
 ## Como executar
@@ -37,5 +39,12 @@ Por linha de comando:
 javac -encoding UTF-8 -d build/classes $(find src -name '*.java')
 java -cp build/classes:lib/mysql-connector-j-9.6.0.jar minhagrana.app.Main [--banco]
 ```
+
+## Testes JUnit (etapa 7)
+
+O projeto `MinhaGranaTestes` (pasta dentro deste repositório) tem 71 testes
+unitários das regras de negócio. Abra-o no NetBeans e use *Test* (Alt+F6), ou
+rode `ant test` dentro da pasta `MinhaGranaTestes`. Detalhes em
+`MinhaGranaTestes/README.md`; o plano de testes está em `docs/`.
 
 Requisitos: Java 21+.
