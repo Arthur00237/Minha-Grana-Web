@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Projeto de testes do MinhaGrana. -->
+<!-- Antes de compilar os testes, compila o núcleo (projeto da pasta pai), -->
+<!-- assim o projeto de testes funciona mesmo sem abrir o outro projeto.   -->
+<project name="MinhaGranaTestes" default="default" basedir=".">
+    <description>Builds, tests, and runs the project MinhaGranaTestes.</description>
+    <import file="nbproject/build-impl.xml"/>
+
+    <target name="-pre-init">
+        <!-- Garante que o núcleo esteja compilado antes de qualquer compilação. -->
+        <ant dir=".." antfile="build.xml" target="compile" inheritall="false" inheritrefs="false"/>
+    </target>
+</project>
